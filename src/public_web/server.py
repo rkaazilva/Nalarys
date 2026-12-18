@@ -441,6 +441,34 @@ def serve_home():
     )
 
 
+@app.get("/robots.txt", include_in_schema=False)
+def serve_robots_txt():
+    body = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /api/\n\n"
+        "Sitemap: https://nalarys.web.id/sitemap.xml\n"
+    )
+    return Response(content=body, media_type="text/plain; charset=utf-8", headers={"Cache-Control": "public, max-age=3600"})
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+def serve_sitemap_xml():
+    today_iso = datetime.date.today().isoformat()
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        "  <url>\n"
+        "    <loc>https://nalarys.web.id/</loc>\n"
+        f"    <lastmod>{today_iso}</lastmod>\n"
+        "    <changefreq>weekly</changefreq>\n"
+        "    <priority>1.0</priority>\n"
+        "  </url>\n"
+        "</urlset>\n"
+    )
+    return Response(content=xml, media_type="application/xml; charset=utf-8", headers={"Cache-Control": "public, max-age=3600"})
+
+
 @app.get("/asset/1.png", include_in_schema=False)
 @app.get("/favicon.ico", include_in_schema=False)
 def serve_logo_mark():
