@@ -4204,8 +4204,6 @@
       /* Smooth sideways swipe carousels with edge peek on mobile */
       .bento-showcase,
       .pro-feat-grid,
-      .axes-grid,
-      .kpi-grid,
       .top-posts-grid,
       .pro-grid {
         display: flex;
@@ -4228,8 +4226,6 @@
 
       .bento-showcase::-webkit-scrollbar,
       .pro-feat-grid::-webkit-scrollbar,
-      .axes-grid::-webkit-scrollbar,
-      .kpi-grid::-webkit-scrollbar,
       .top-posts-grid::-webkit-scrollbar,
       .pro-grid::-webkit-scrollbar {
         display: none;
@@ -4273,27 +4269,91 @@
         touch-action: pan-x pan-y;
       }
 
+      /* Keep 4 MBTI axes & 4 KPI cards as clean compact 2x2 grids on mobile */
       .axes-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
         margin-top: 6px;
-        padding-bottom: 12px;
       }
 
       .axis-box {
-        flex: 0 0 82%;
-        max-width: 315px;
-        scroll-snap-align: center;
+        padding: 13px 11px 14px;
+        border-radius: 16px;
+      }
+
+      .axis-title {
+        font-size: 0.63rem;
+        margin-bottom: 7px;
+        line-height: 1.25;
+      }
+
+      .axis-labels {
+        font-size: 0.72rem;
+        gap: 4px;
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+        align-items: baseline;
+      }
+
+      .axis-right-pct {
+        font-size: 0.67rem;
+      }
+
+      .axis-track {
+        height: 6px;
+      }
+
+      .axis-tip-extra {
+        font-size: 0.68rem;
+        margin-top: 6px;
       }
 
       #bandKpi .band-split>div:last-child {
         order: -1;
       }
 
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
       .kpi-card {
-        flex: 0 0 78%;
-        max-width: 300px;
-        min-height: 152px;
-        padding: 20px 18px;
-        scroll-snap-align: center;
+        min-height: 130px;
+        padding: 15px 13px;
+        border-radius: 20px;
+      }
+
+      .kpi-lbl {
+        font-size: 0.62rem;
+        letter-spacing: 0.04em;
+        line-height: 1.25;
+      }
+
+      .kpi-val {
+        font-size: 1.42rem;
+        margin: 6px 0 4px;
+      }
+
+      .kpi-sub {
+        font-size: 0.73rem;
+        line-height: 1.34;
+      }
+
+      .kpi-card .verdict-pill {
+        font-size: 0.64rem;
+        padding: 2px 7px;
+        margin-bottom: 2px;
+      }
+
+      .kpi-tap-hint {
+        font-size: 0.6rem;
+        margin-top: 4px;
+      }
+
+      .kpi-extra {
+        font-size: 0.68rem;
       }
 
       .post-card {
