@@ -3472,32 +3472,32 @@
       will-change: transform, filter;
     }
 
-    .solutions-bento-grid:not(.has-focus) > .sol-card:hover {
+    .solutions-bento-grid:not(.has-focus)>.sol-card:hover {
       transform: scale(1.035);
       z-index: 6;
       box-shadow: 0 24px 48px -14px rgba(30, 35, 48, 0.34);
     }
 
-    .solutions-bento-grid:not(.has-focus):hover > .sol-card:not(:hover) {
+    .solutions-bento-grid:not(.has-focus):hover>.sol-card:not(:hover) {
       filter: blur(5px);
       transform: scale(0.955);
       opacity: 0.86;
     }
 
-    .solutions-bento-grid.has-focus > .sol-card.focused {
+    .solutions-bento-grid.has-focus>.sol-card.focused {
       transform: scale(1.045);
       z-index: 8;
       filter: none;
       box-shadow: 0 28px 54px -14px rgba(30, 35, 48, 0.42);
     }
 
-    .solutions-bento-grid.has-focus > .sol-card:not(.focused) {
+    .solutions-bento-grid.has-focus>.sol-card:not(.focused) {
       filter: blur(6px);
       transform: scale(0.945);
       opacity: 0.82;
     }
 
-    .solutions-bento-grid.has-focus > .sol-card:not(.focused):hover {
+    .solutions-bento-grid.has-focus>.sol-card:not(.focused):hover {
       filter: blur(2px);
       transform: scale(0.98);
       opacity: 0.94;
@@ -3630,16 +3630,18 @@
     }
 
     @keyframes nlFloatHint {
+
       0%,
       100% {
         transform: translateY(0);
       }
+
       50% {
         transform: translateY(6px);
       }
     }
 
-    .nl-folder-toggle:checked ~ .nl-hint-wrapper {
+    .nl-folder-toggle:checked~.nl-hint-wrapper {
       opacity: 0;
       transform: translateY(-10px);
     }
@@ -3654,7 +3656,7 @@
       will-change: transform;
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container {
+    .nl-folder-toggle:checked~.nl-folder-container {
       transform: rotateX(10deg) rotateY(-5deg);
     }
 
@@ -3710,7 +3712,7 @@
       pointer-events: auto;
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-folder-counter {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-folder-counter {
       transform: scale(1) translateY(0);
       opacity: 1;
       transition-delay: 0.2s;
@@ -3742,6 +3744,7 @@
         transform: scale(1);
         opacity: 1;
       }
+
       100% {
         transform: scale(3);
         opacity: 0;
@@ -3838,7 +3841,7 @@
       transition: none;
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-file-shine {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-file-shine {
       left: 150%;
       transition: left 0.8s ease-in-out;
       transition-delay: 0.3s;
@@ -3858,58 +3861,58 @@
       text-align: left;
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-file-text {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-file-text {
       opacity: 1;
       transform: translateY(0);
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-folder-front-wrapper {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-folder-front-wrapper {
       transform: rotateX(-50deg);
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-file-1 {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-file-1 {
       transform: translateY(-96px) rotate(-3deg) translateX(-10px) translateZ(2px);
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-file-2 {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-file-2 {
       transform: translateY(-74px) rotate(3deg) translateX(10px) translateZ(6px);
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-file-3 {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-file-3 {
       transform: translateY(-52px) rotate(-3deg) translateX(-8px) translateZ(10px);
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-file-4 {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-file-4 {
       transform: translateY(-30px) rotate(3deg) translateX(8px) translateZ(14px);
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-file-5 {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-file-5 {
       transform: translateY(-10px) rotate(-2deg) translateZ(18px);
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-folder-file:hover {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-folder-file:hover {
       cursor: pointer;
       filter: brightness(1.08);
       z-index: 40;
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-file-1:hover {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-file-1:hover {
       transform: translateY(-103px) rotate(-3deg) translateX(-10px) translateZ(26px);
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-file-2:hover {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-file-2:hover {
       transform: translateY(-81px) rotate(3deg) translateX(10px) translateZ(26px);
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-file-3:hover {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-file-3:hover {
       transform: translateY(-59px) rotate(-3deg) translateX(-8px) translateZ(26px);
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-file-4:hover {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-file-4:hover {
       transform: translateY(-37px) rotate(3deg) translateX(8px) translateZ(26px);
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-file-5:hover {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-file-5:hover {
       transform: translateY(-17px) rotate(-2deg) translateZ(26px);
     }
 
@@ -3943,11 +3946,11 @@
       pointer-events: none;
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-folder-file:hover .nl-file-icon {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-folder-file:hover .nl-file-icon {
       color: rgba(255, 255, 255, 0.95);
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-file-tag {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-file-tag {
       opacity: 1;
       transform: translateX(0);
     }
@@ -3998,17 +4001,17 @@
       color: rgba(255, 255, 255, 0.88);
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-folder-search {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-folder-search {
       opacity: 1;
       top: -124px;
       width: 122px;
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-folder-search .nl-folder-search-input {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-folder-search .nl-folder-search-input {
       width: 100%;
     }
 
-    .nl-folder-toggle:checked ~ .nl-folder-container .nl-folder-search:focus-within {
+    .nl-folder-toggle:checked~.nl-folder-container .nl-folder-search:focus-within {
       width: 132px;
       background-color: #ff3b30;
     }
@@ -4027,14 +4030,16 @@
 
     @media (max-width: 860px) {
       .landing-hero-band {
-        min-height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
       }
 
       .landing-main {
         grid-template-columns: 1fr;
         text-align: center;
         gap: 18px;
-        padding: 12px 20px 28px;
+        padding: 12px 20px 32px;
+        align-content: center;
       }
 
       .hero-copy-col {
@@ -4046,8 +4051,8 @@
       }
 
       .lp-band .lp-inner,
-      .lp-mbti-grid > div:first-child,
-      .lp-faq-layout > div:first-child {
+      .lp-mbti-grid>div:first-child,
+      .lp-faq-layout>div:first-child {
         text-align: center;
       }
 
@@ -4100,12 +4105,12 @@
       }
 
       /* Screen 3: center intro/hero blocks on mobile so nothing hugs the left edge */
-      #bandDna .band-split > div:first-child,
-      #bandKpi .band-split > div:last-child,
+      #bandDna .band-split>div:first-child,
+      #bandKpi .band-split>div:last-child,
       #bandNarrative .reveal-up:first-child,
-      #bandSchedule .band-split > div:first-child,
+      #bandSchedule .band-split>div:first-child,
       #bandPosts .reveal-up:first-child,
-      #bandBio .band-split > div:first-child {
+      #bandBio .band-split>div:first-child {
         text-align: center;
         display: flex;
         flex-direction: column;
@@ -4123,7 +4128,7 @@
         text-align: left;
       }
 
-      #bandBio .band-split > div:first-child .chapter-lead {
+      #bandBio .band-split>div:first-child .chapter-lead {
         margin-bottom: 14px;
       }
 
@@ -4191,6 +4196,7 @@
     }
 
     @media (max-width: 768px) {
+
       /* Smooth sideways swipe carousels with edge peek on mobile */
       .bento-showcase,
       .pro-feat-grid,
@@ -4477,7 +4483,7 @@
     }
 
     @media (max-width: 520px) {
-      #screenScan > .topbar {
+      #screenScan>.topbar {
         display: none;
       }
 
@@ -4535,8 +4541,7 @@
             d="M -60 325 C 105 515, 320 680, 720 845" />
           <path id="heroOrbitPath2" class="hero-orbit-rail" style="stroke:url(#heroOrbitGrad);"
             d="M -60 430 C 75 585, 240 715, 580 855" />
-          <path id="heroOrbitPath3" class="hero-orbit-rail subtle"
-            d="M 670 845 C 940 670, 1210 470, 1500 200" />
+          <path id="heroOrbitPath3" class="hero-orbit-rail subtle" d="M 670 845 C 940 670, 1210 470, 1500 200" />
         </svg>
         <div class="hero-orbit-tokens" id="heroOrbitTokens"></div>
       </div>
@@ -4879,7 +4884,8 @@
                   kafe/outlet sekitar.</p>
               </div>
               <div class="pro-lower-back">
-                <p>Pantau kata kunci tren produk terlaris, keluhan pembeli bintang 1–3 rival, hingga rating kualitas tiap
+                <p>Pantau kata kunci tren produk terlaris, keluhan pembeli bintang 1–3 rival, hingga rating kualitas
+                  tiap
                   cabang usaha.</p>
                 <span class="pro-back-foot">Ekspor Excel Shopee_Maps.xlsx</span>
               </div>
@@ -4931,7 +4937,8 @@
                   bulan.</p>
               </div>
               <div class="pro-lower-back">
-                <p>Sekali klik langsung jadi slide PowerPoint/PDF berlogo agensi atau brand Anda—siap pakai untuk meeting
+                <p>Sekali klik langsung jadi slide PowerPoint/PDF berlogo agensi atau brand Anda—siap pakai untuk
+                  meeting
                   &amp; laporan bulanan.</p>
                 <span class="pro-back-foot">Deck siap kirim Brand_Deck.pptx</span>
               </div>
@@ -4939,9 +4946,9 @@
           </div>
         </div>
 
-        <div class="lp-cta-row" style="margin-top:34px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:center;">
-          <button class="btn-lime"
-            onclick="openLeadModal('Langganan Weekly WA Digest & Pantau Kompetitor')">
+        <div class="lp-cta-row"
+          style="margin-top:34px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:center;">
+          <button class="btn-lime" onclick="openLeadModal('Langganan Weekly WA Digest & Pantau Kompetitor')">
             Konsultasi &amp; Order Nalarys Pro
           </button>
           <button class="btn-ghost on-dark" onclick="goScreen('scan')">
@@ -5315,7 +5322,8 @@
           <div class="band-inner">
             <div class="band-split" id="dnaCard">
               <div class="reveal-up in-view">
-                <div class="dna-meta-row" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+                <div class="dna-meta-row"
+                  style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
                   <div class="eyebrow-tag"
                     style="background:rgba(239,232,221,0.14); color:var(--n-sand); margin-bottom:0;"
                     id="profileMetaLine">
@@ -5450,13 +5458,11 @@
                     <div class="nl-metro-lbl-kicker">01 Nilai Positif</div>
                     <div class="nl-metro-lbl-title">Kekuatan Utama</div>
                   </button>
-                  <button type="button" class="nl-metro-lbl-btn" id="tabLblBlind"
-                    onclick="selectStrategyTab('blind')">
+                  <button type="button" class="nl-metro-lbl-btn" id="tabLblBlind" onclick="selectStrategyTab('blind')">
                     <div class="nl-metro-lbl-kicker">02 Celah Evaluasi</div>
                     <div class="nl-metro-lbl-title">Ruang Peningkatan</div>
                   </button>
-                  <button type="button" class="nl-metro-lbl-btn" id="tabLblTip"
-                    onclick="selectStrategyTab('tip')">
+                  <button type="button" class="nl-metro-lbl-btn" id="tabLblTip" onclick="selectStrategyTab('tip')">
                     <div class="nl-metro-lbl-kicker">03 Eksekusi Besok</div>
                     <div class="nl-metro-lbl-title">Rekomendasi Aksi Cepat</div>
                   </button>
@@ -5689,8 +5695,7 @@
                   class="nl-folder-search-input" oninput="filterProFolderFiles(this.value)" />
               </div>
 
-              <div class="nl-folder-file nl-file-5" data-file-key="wa"
-                onclick="selectProFolderFile(event, this)">
+              <div class="nl-folder-file nl-file-5" data-file-key="wa" onclick="selectProFolderFile(event, this)">
                 <div class="nl-file-shine"></div>
                 <svg class="nl-file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
@@ -5699,8 +5704,7 @@
                 <div class="nl-file-tag">WA - Pekanan</div>
               </div>
 
-              <div class="nl-folder-file nl-file-4" data-file-key="market"
-                onclick="selectProFolderFile(event, this)">
+              <div class="nl-folder-file nl-file-4" data-file-key="market" onclick="selectProFolderFile(event, this)">
                 <div class="nl-file-shine"></div>
                 <svg class="nl-file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
@@ -5711,8 +5715,7 @@
                 <div class="nl-file-tag">XLSX - Pasar</div>
               </div>
 
-              <div class="nl-folder-file nl-file-3" data-file-key="kol"
-                onclick="selectProFolderFile(event, this)">
+              <div class="nl-folder-file nl-file-3" data-file-key="kol" onclick="selectProFolderFile(event, this)">
                 <div class="nl-file-shine"></div>
                 <svg class="nl-file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -5723,8 +5726,7 @@
                 <div class="nl-file-tag">CSV - Fake Check</div>
               </div>
 
-              <div class="nl-folder-file nl-file-2" data-file-key="sentimen"
-                onclick="selectProFolderFile(event, this)">
+              <div class="nl-folder-file nl-file-2" data-file-key="sentimen" onclick="selectProFolderFile(event, this)">
                 <div class="nl-file-shine"></div>
                 <svg class="nl-file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -5736,8 +5738,7 @@
                 <div class="nl-file-tag">PDF - Sarkasme</div>
               </div>
 
-              <div class="nl-folder-file nl-file-1" data-file-key="deck"
-                onclick="selectProFolderFile(event, this)">
+              <div class="nl-folder-file nl-file-1" data-file-key="deck" onclick="selectProFolderFile(event, this)">
                 <div class="nl-file-shine"></div>
                 <svg class="nl-file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
@@ -5770,8 +5771,7 @@
         </div>
         <div class="solutions-bento-grid" id="solutionsBentoGrid">
           <div class="sol-card t-teal" role="button" tabindex="0"
-            data-pkg="Langganan Weekly WA Digest &amp; Pantau Kompetitor"
-            onclick="toggleSolutionFocus(this, event)"
+            data-pkg="Langganan Weekly WA Digest &amp; Pantau Kompetitor" onclick="toggleSolutionFocus(this, event)"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSolutionFocus(this, event);}">
             <div>
               <div class="sol-lbl">Paket Rutin</div>
@@ -5783,8 +5783,7 @@
           </div>
 
           <div class="sol-card t-lime" role="button" tabindex="0"
-            data-pkg="Audit Akun Kreator / KOL &amp; Deteksi Fake Engagement"
-            onclick="toggleSolutionFocus(this, event)"
+            data-pkg="Audit Akun Kreator / KOL &amp; Deteksi Fake Engagement" onclick="toggleSolutionFocus(this, event)"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSolutionFocus(this, event);}">
             <div>
               <div class="sol-lbl">Sekali Bayar</div>
@@ -5795,8 +5794,7 @@
             </p>
           </div>
 
-          <div class="sol-card t-lilac" role="button" tabindex="0"
-            data-pkg="Beli Laporan Brand Lengkap (Sekali Bayar)"
+          <div class="sol-card t-lilac" role="button" tabindex="0" data-pkg="Beli Laporan Brand Lengkap (Sekali Bayar)"
             onclick="toggleSolutionFocus(this, event)"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSolutionFocus(this, event);}">
             <div>
@@ -5812,7 +5810,8 @@
       <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
         <button class="btn-ghost" onclick="closeSolutionsModal(); goScreen('scan');">Coba Audit Gratis Dulu</button>
         <button class="btn-primary" id="solutionsWaBtn"
-          onclick="const pkg = selectedSolutionPackage || 'Langganan Weekly WA Digest & Pantau Kompetitor'; closeSolutionsModal(); openLeadModal(pkg);">Hubungi Tim via
+          onclick="const pkg = selectedSolutionPackage || 'Langganan Weekly WA Digest & Pantau Kompetitor'; closeSolutionsModal(); openLeadModal(pkg);">Hubungi
+          Tim via
           WhatsApp</button>
       </div>
     </div>
