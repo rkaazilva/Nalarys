@@ -1,0 +1,22 @@
+[
+  {
+    "name": "sessionid",
+    "value": "PASTE_YOUR_SESSION_ID_COOKIE_HERE",
+    "domain": ".instagram.com",
+    "path": "/",
+    "expires": 1789012345,
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "ds_user_id",
+    "value": "123456789",
+    "domain": ".instagram.com",
+    "path": "/",
+    "expires": 1789012345,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "Lax"
+  }
+]

@@ -1,0 +1,356 @@
+{
+  "version": "1.0.0",
+  "description": "Curated Indonesian social media & marketplace sentiment benchmark focusing on Indonesian sarcasm, negation flips, double negation, and concessive contrast.",
+  "samples": [
+    {
+      "id": "SARC_01",
+      "category": "sarcasm",
+      "text": "Bagus banget sampe rusak baru dipake sehari",
+      "label": "negative",
+      "post_context": "Review tas kerja kulit sintetis"
+    },
+    {
+      "id": "SARC_02",
+      "category": "sarcasm",
+      "text": "Cepat banget nyampenya cuma sebulan nunggu",
+      "label": "negative",
+      "post_context": "Promo pengiriman kilat"
+    },
+    {
+      "id": "SARC_03",
+      "category": "sarcasm",
+      "text": "Mantap sekali nunggu 2 jam baru dilayani di kasir",
+      "label": "negative",
+      "post_context": "Grand opening kafe cabang baru"
+    },
+    {
+      "id": "SARC_04",
+      "category": "sarcasm",
+      "text": "Hebat bener baru dicuci langsung sobek jahitannya",
+      "label": "negative",
+      "post_context": "Gamis katun harian"
+    },
+    {
+      "id": "SARC_05",
+      "category": "sarcasm",
+      "text": "Juara banget bikin emosi tiap kali chat admin",
+      "label": "negative",
+      "post_context": "Layanan pelanggan online"
+    },
+    {
+      "id": "SARC_06",
+      "category": "sarcasm",
+      "text": "Terbaik dalam mengecewakan pelanggan setia",
+      "label": "negative",
+      "post_context": "Update stok barang"
+    },
+    {
+      "id": "SARC_07",
+      "category": "sarcasm",
+      "text": "Pintar sekali ngelesnya pas ditanya resi pengiriman",
+      "label": "negative",
+      "post_context": "Pre-order batch 3"
+    },
+    {
+      "id": "SARC_08",
+      "category": "sarcasm",
+      "text": "Sukses terus tipunya ya kak, semoga berkah",
+      "label": "negative",
+      "post_context": "Flash sale akhir bulan"
+    },
+    {
+      "id": "SARC_09",
+      "category": "sarcasm",
+      "text": "Keren banget pelayanannya 😒",
+      "label": "negative",
+      "post_context": "Store experience weekend"
+    },
+    {
+      "id": "SARC_10",
+      "category": "sarcasm",
+      "text": "Iyadeh paling cepet pengirimannya sampe lebaran tahun depan 🙄",
+      "label": "negative",
+      "post_context": "Pengiriman reguler"
+    },
+    {
+      "id": "SARC_11",
+      "category": "sarcasm",
+      "text": "Bahannya bagus buat lap meja atau saringan tahu",
+      "label": "negative",
+      "post_context": "Kaos combed promo"
+    },
+    {
+      "id": "SARC_12",
+      "category": "sarcasm",
+      "text": "Luar biasa mahal tapi kualitasnya kayak gini doang",
+      "label": "negative",
+      "post_context": "Koleksi eksklusif"
+    },
+    {
+      "id": "SARC_13",
+      "category": "sarcasm",
+      "text": "Selamat uangku hilang melayang di toko ini 😤",
+      "label": "negative",
+      "post_context": "Klaim garansi produk"
+    },
+    {
+      "id": "SARC_14",
+      "category": "sarcasm",
+      "text": "Wah mantap banget paketnya dateng pecah semua 👏",
+      "label": "negative",
+      "post_context": "Botol parfum kaca"
+    },
+    {
+      "id": "SARC_15",
+      "category": "sarcasm",
+      "text": "Foto doang bagus aslinya bikin kapok",
+      "label": "negative",
+      "post_context": "Kemeja linen"
+    },
+    {
+      "id": "SARC_16",
+      "category": "sarcasm",
+      "text": "Harga bintang lima kualitas kaki lima, makasih kekecewaannya",
+      "label": "negative",
+      "post_context": "Menu steak baru"
+    },
+    {
+      "id": "NEG_FLIP_01",
+      "category": "negation_flip",
+      "text": "Bahannya tidak bagus dan jahitannya berantakan",
+      "label": "negative",
+      "post_context": "Blouse wanita"
+    },
+    {
+      "id": "NEG_FLIP_02",
+      "category": "negation_flip",
+      "text": "Pelayanannya ga ramah sama sekali ke pembeli",
+      "label": "negative",
+      "post_context": "Kafe cabang Bandung"
+    },
+    {
+      "id": "NEG_FLIP_03",
+      "category": "negation_flip",
+      "text": "Kopinya kurang enak dan tempatnya kurang nyaman",
+      "label": "negative",
+      "post_context": "Menu es kopi susu"
+    },
+    {
+      "id": "NEG_FLIP_04",
+      "category": "negation_flip",
+      "text": "Harganya gak worth it sama kualitas yang didapat",
+      "label": "negative",
+      "post_context": "Serum wajah"
+    },
+    {
+      "id": "NEG_FLIP_05",
+      "category": "negation_flip",
+      "text": "Pengiriman belum cepat, masih aja telat",
+      "label": "negative",
+      "post_context": "Order harian"
+    },
+    {
+      "id": "NEG_FLIP_06",
+      "category": "negation_flip",
+      "text": "Barang tidak sesuai deskripsi dan ukurannya kekecilan",
+      "label": "negative",
+      "post_context": "Celana chino"
+    },
+    {
+      "id": "DBL_NEG_01",
+      "category": "double_negation",
+      "text": "Rasanya tidak mengecewakan sama sekali, porsinya pas",
+      "label": "positive",
+      "post_context": "Menu nasi bakar"
+    },
+    {
+      "id": "DBL_NEG_02",
+      "category": "double_negation",
+      "text": "Beli di sini ga nyesel beneran, bahannya adem",
+      "label": "positive",
+      "post_context": "Tunik katun"
+    },
+    {
+      "id": "DBL_NEG_03",
+      "category": "double_negation",
+      "text": "Kualitas jahitannya bukan kaleng-kaleng, sangat rapi",
+      "label": "positive",
+      "post_context": "Jaket denim"
+    },
+    {
+      "id": "DBL_NEG_04",
+      "category": "double_negation",
+      "text": "Harganya ga mahal kok dan pengirimannya tanpa kendala",
+      "label": "positive",
+      "post_context": "Paket hemat kopi"
+    },
+    {
+      "id": "CONC_01",
+      "category": "concessive",
+      "text": "Warnanya bagus sih, tapi bahannya tipis dan nerawang",
+      "label": "negative",
+      "post_context": "Hijab voal"
+    },
+    {
+      "id": "CONC_02",
+      "category": "concessive",
+      "text": "Awalnya oke tapi lama-lama zonk pelayanannya",
+      "label": "negative",
+      "post_context": "Langganan catering"
+    },
+    {
+      "id": "CONC_03",
+      "category": "concessive",
+      "text": "Harganya agak mahal sih tapi bahannya adem dan nyaman banget",
+      "label": "positive",
+      "post_context": "Dress linen premium"
+    },
+    {
+      "id": "CONC_04",
+      "category": "concessive",
+      "text": "Pengiriman agak lama tapi barangnya rapi dan memuaskan",
+      "label": "positive",
+      "post_context": "Custom hoodie"
+    },
+    {
+      "id": "CONC_05",
+      "category": "concessive",
+      "text": "Desainnya keren namun sayangnya cepat rusak dan luntur",
+      "label": "negative",
+      "post_context": "Kaos sablon"
+    },
+    {
+      "id": "CONC_06",
+      "category": "concessive",
+      "text": "Tempatnya agak sempit padahal kopinya enak dan baristanya ramah banget",
+      "label": "positive",
+      "post_context": "Coffee shop hidden gem"
+    },
+    {
+      "id": "POS_01",
+      "category": "positive",
+      "text": "Mantap banget kopinya, baristanya ramah dan tempatnya betah 🔥",
+      "label": "positive",
+      "post_context": "Kafe pagi"
+    },
+    {
+      "id": "POS_02",
+      "category": "positive",
+      "text": "Bahan linen adem, jahitan rapi, recommended banget!",
+      "label": "positive",
+      "post_context": "Kemeja oversize"
+    },
+    {
+      "id": "POS_03",
+      "category": "positive",
+      "text": "Alhamdulillah pesanan sudah sampai cepat dan sesuai ekspektasi 😍",
+      "label": "positive",
+      "post_context": "Pengiriman ekspres"
+    },
+    {
+      "id": "POS_04",
+      "category": "positive",
+      "text": "Suka banget sama warnanya, gaskeun beli lagi bulan depan ❤️",
+      "label": "positive",
+      "post_context": "Koleksi sage green"
+    },
+    {
+      "id": "POS_05",
+      "category": "positive",
+      "text": "Produknya ori, wangi, dan packing rapi amanah banget 👍",
+      "label": "positive",
+      "post_context": "Skincare bundling"
+    },
+    {
+      "id": "POS_06",
+      "category": "positive",
+      "text": "Seru banget acaranya kemaren, acaranya pecah habis! 🥳",
+      "label": "positive",
+      "post_context": "Coffee ride event"
+    },
+    {
+      "id": "POS_07",
+      "category": "positive",
+      "text": "Worth it banget harganya terjangkau tapi kualitas tebal dan halus",
+      "label": "positive",
+      "post_context": "Sweater fleece"
+    },
+    {
+      "id": "POS_08",
+      "category": "positive",
+      "text": "Adminnya fast respon dan sangat membantu pilih ukuran 🙌",
+      "label": "positive",
+      "post_context": "Customer service"
+    },
+    {
+      "id": "NEG_01",
+      "category": "negative",
+      "text": "Kecewa banget pengiriman lama dan barang cacat 😡",
+      "label": "negative",
+      "post_context": "Order marketplace"
+    },
+    {
+      "id": "NEG_02",
+      "category": "negative",
+      "text": "Mahal tapi kualitasnya jelek dan bahannya kasar",
+      "label": "negative",
+      "post_context": "Jaket parka"
+    },
+    {
+      "id": "NEG_03",
+      "category": "negative",
+      "text": "Adminnya jutek banget, nanya stok tidak dibales",
+      "label": "negative",
+      "post_context": "Live shopping"
+    },
+    {
+      "id": "NEG_04",
+      "category": "negative",
+      "text": "Makanannya bau apek dan porsinya pelit banget 👎",
+      "label": "negative",
+      "post_context": "Review resto"
+    },
+    {
+      "id": "NEG_05",
+      "category": "negative",
+      "text": "Nyesel beli di sini, jahitan brodol dan warna luntur",
+      "label": "negative",
+      "post_context": "Rok plisket"
+    },
+    {
+      "id": "NEU_01",
+      "category": "neutral",
+      "text": "Kak ukuran XL warna hitam masih ready ga?",
+      "label": "neutral",
+      "post_context": "Stok kemeja"
+    },
+    {
+      "id": "NEU_02",
+      "category": "neutral",
+      "text": "Lokasi tokonya di sebelah mana ya min?",
+      "label": "neutral",
+      "post_context": "Store info"
+    },
+    {
+      "id": "NEU_03",
+      "category": "neutral",
+      "text": "Buka dari jam berapa sampai jam berapa hari minggu?",
+      "label": "neutral",
+      "post_context": "Jam operasional"
+    },
+    {
+      "id": "NEU_04",
+      "category": "neutral",
+      "text": "Warna broken white sama cream bedanya apa kak?",
+      "label": "neutral",
+      "post_context": "Katalog warna"
+    },
+    {
+      "id": "NEU_05",
+      "category": "neutral",
+      "text": "Pengiriman dari Bandung ke Surabaya pakai ekspedisi apa?",
+      "label": "neutral",
+      "post_context": "Info pengiriman"
+    }
+  ]
+}

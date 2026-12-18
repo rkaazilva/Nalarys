@@ -1,0 +1,41 @@
+# Python bytecode & environments
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.pytest_cache/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Session & Cookies credentials
+cookies.json
+config/cookies/*.json
+config/cookies/**/*.json
+!config/cookies/*.example
+!config/cookies/README.md
+
+# SQLite local DB & WAL/SHM journal files
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Runtime logs, exports & private workspace data
+*.log
+debug.log
+exports/
+data/raw/
+data/processed/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
