@@ -480,7 +480,7 @@
       width: 100%;
       padding: 78px 24px 82px;
       position: relative;
-      overflow: hidden;
+      overflow-x: clip;
     }
 
     .lp-band.has-bottom-diag {
@@ -2508,7 +2508,7 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      overflow: hidden;
+      overflow-x: clip;
     }
 
     .band-inner {
@@ -2522,6 +2522,14 @@
       grid-template-columns: 1fr 1fr;
       gap: 36px;
       align-items: center;
+    }
+
+    .band-split.split-schedule {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .band-split.split-bio {
+      grid-template-columns: 0.92fr 1.08fr;
     }
 
     /* 7 Harmonious Chapters (Every section distinct & eye-friendly) */
@@ -3311,6 +3319,8 @@
       flex-direction: column;
       justify-content: space-between;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .post-card:hover {
@@ -4032,15 +4042,9 @@
       }
 
       .lp-mbti-grid,
-      .bento-showcase,
-      .pro-feat-grid,
       .lp-faq-layout,
       .solutions-modal-layout {
         grid-template-columns: 1fr;
-      }
-
-      .bento-tile.span-2 {
-        grid-column: span 1;
       }
 
       .lp-band {
@@ -4066,36 +4070,189 @@
         height: 30px;
       }
 
-      .band-split {
+      .band-split,
+      .band-split.split-schedule,
+      .band-split.split-bio {
         grid-template-columns: 1fr;
         gap: 24px;
       }
 
-      .top-posts-grid,
-      .pro-grid,
       .sched-two-cols {
         grid-template-columns: 1fr;
-      }
-
-      .nl-metro-road {
-        padding: 0 10%;
-      }
-
-      .nl-metro-lbl-title {
-        font-size: 0.8rem;
       }
 
       .narrative-bullets {
         grid-template-columns: 1fr;
       }
 
+      .results-container {
+        margin: 0 auto;
+      }
+
       .story-band {
         min-height: auto;
-        padding: 86px 18px 54px;
+        padding: 52px 18px;
+      }
+
+      #bandDna {
+        padding-top: 26px;
+        padding-bottom: 48px;
       }
 
       .chapter-dots {
         display: none !important;
+      }
+    }
+
+    @media (hover: none) {
+      .bento-showcase:not(.has-focus)>.bento-tile:hover {
+        transform: none;
+        box-shadow: 0 16px 34px -16px rgba(30, 35, 48, 0.18);
+      }
+
+      .bento-showcase:not(.has-focus):hover>.bento-tile:not(:hover) {
+        filter: none;
+        transform: none;
+        opacity: 1;
+      }
+
+      .pro-feat-card:hover .pro-upper-part {
+        transform: none;
+      }
+
+      .pro-feat-card:hover .pro-lower-part {
+        transform: none;
+      }
+
+      .pro-feat-card.is-flipped:hover .pro-upper-part {
+        transform: rotateX(-0.5turn);
+      }
+
+      .pro-feat-card.is-flipped:hover .pro-lower-part {
+        transform: translateY(100%) rotateX(0.5turn);
+      }
+
+      .kpi-card:hover,
+      .post-card:hover,
+      .axis-box:hover,
+      .pro-card:hover {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* Smooth sideways swipe carousels with edge peek on mobile */
+      .bento-showcase,
+      .pro-feat-grid,
+      .axes-grid,
+      .kpi-grid,
+      .top-posts-grid,
+      .pro-grid {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 14px;
+        overflow-x: auto;
+        overflow-y: visible;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 18px;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        margin-left: -18px;
+        margin-right: -18px;
+        padding: 12px 18px 20px;
+      }
+
+      .bento-showcase::-webkit-scrollbar,
+      .pro-feat-grid::-webkit-scrollbar,
+      .axes-grid::-webkit-scrollbar,
+      .kpi-grid::-webkit-scrollbar,
+      .top-posts-grid::-webkit-scrollbar,
+      .pro-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .bento-tile {
+        flex: 0 0 80%;
+        max-width: 310px;
+        min-height: 205px;
+        scroll-snap-align: center;
+        touch-action: pan-x pan-y;
+      }
+
+      .bento-tile.span-2 {
+        grid-column: auto;
+      }
+
+      .bento-showcase.has-focus>.bento-tile.focused {
+        transform: scale(1.03);
+      }
+
+      .bento-showcase.has-focus>.bento-tile:not(.focused) {
+        filter: blur(4px);
+        transform: scale(0.96);
+        opacity: 0.85;
+      }
+
+      /* Give pro-feat-grid bottom room for 3D flip down animation inside horizontal track */
+      .pro-feat-grid {
+        margin-top: 20px;
+        padding-top: 14px;
+        padding-bottom: 146px;
+        margin-bottom: -118px;
+      }
+
+      .pro-feat-card {
+        flex: 0 0 82%;
+        max-width: 320px;
+        height: 214px;
+        scroll-snap-align: center;
+        touch-action: pan-x pan-y;
+      }
+
+      .axes-grid {
+        margin-top: 6px;
+        padding-bottom: 12px;
+      }
+
+      .axis-box {
+        flex: 0 0 82%;
+        max-width: 315px;
+        scroll-snap-align: center;
+      }
+
+      #bandKpi .band-split>div:last-child {
+        order: -1;
+      }
+
+      .kpi-card {
+        flex: 0 0 78%;
+        max-width: 300px;
+        min-height: 152px;
+        padding: 20px 18px;
+        scroll-snap-align: center;
+      }
+
+      .post-card {
+        flex: 0 0 84%;
+        max-width: 330px;
+        padding: 18px;
+        scroll-snap-align: center;
+      }
+
+      .pro-grid {
+        margin-top: 18px;
+        margin-bottom: 18px;
+      }
+
+      .pro-card {
+        flex: 0 0 82%;
+        max-width: 320px;
+        padding: 20px 18px;
+        scroll-snap-align: center;
       }
     }
 
@@ -4122,18 +4279,150 @@
         height: 244px;
       }
 
+      .lp-mbti-card {
+        padding: 22px 18px;
+        border-radius: 22px;
+      }
+
+      .mbti-switch-btn {
+        padding: 11px 12px;
+        border-radius: 15px;
+      }
+
       .bubble {
         max-width: 90%;
         font-size: 0.9rem;
       }
 
-      .axes-grid,
-      .kpi-grid {
-        grid-template-columns: 1fr;
+      .results-topbar-wrap {
+        top: 8px;
+        padding: 0 10px;
       }
 
       .results-topbar {
         padding: 8px 12px;
+        gap: 8px;
+      }
+
+      .results-topbar .brand-logo-img {
+        height: 22px;
+      }
+
+      .results-topbar .btn-primary {
+        padding: 8px 13px;
+        font-size: 0.78rem;
+      }
+
+      .health-pill {
+        padding: 11px 15px;
+        border-radius: 18px;
+        gap: 12px;
+      }
+
+      .dna-actions {
+        gap: 8px;
+      }
+
+      .dna-actions .btn-primary,
+      .dna-actions .btn-ghost {
+        padding: 10px 15px;
+        font-size: 0.84rem;
+      }
+
+      /* Metro Road & Bubble Pointer kept strictly aligned across narrow phones */
+      .nl-metro-card {
+        gap: 28px;
+      }
+
+      .nl-metro-info {
+        padding: 16px 16px;
+        border-radius: 20px;
+        min-height: 116px;
+      }
+
+      .nl-metro-road-stage {
+        padding-top: 22px;
+      }
+
+      .nl-metro-road {
+        height: 28px;
+        padding: 0 calc(17.5% - 14px);
+      }
+
+      .nl-metro-point {
+        width: 28px;
+        height: 28px;
+      }
+
+      .nl-metro-labels {
+        padding: 0;
+        gap: 4px;
+        margin-top: 10px;
+      }
+
+      .nl-metro-lbl-btn {
+        padding: 4px 2px;
+      }
+
+      .nl-metro-lbl-kicker {
+        font-size: 0.56rem;
+      }
+
+      .nl-metro-lbl-title {
+        font-size: 0.74rem;
+        line-height: 1.25;
+      }
+
+      .strategy-list {
+        font-size: 0.85rem;
+      }
+
+      .strategy-list li {
+        padding: 8px 11px;
+      }
+
+      /* Band 4 Schedule & Band 6 Bio mobile polish */
+      .schedule-stat-pills {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .stat-hero-pill {
+        padding: 11px 12px;
+      }
+
+      .panel {
+        padding: 18px 16px;
+        border-radius: 20px;
+      }
+
+      .sched-switcher {
+        border-radius: 16px;
+        padding: 4px;
+        gap: 4px;
+      }
+
+      .sched-tab-btn {
+        font-size: 0.73rem;
+        padding: 8px 8px;
+        line-height: 1.25;
+      }
+
+      .bar-row-top {
+        font-size: 0.78rem;
+        gap: 8px;
+      }
+
+      #bioTextPreview,
+      #topTagsLine {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .bio-check-item {
+        gap: 12px;
+        font-size: 0.83rem;
       }
     }
 
@@ -5114,7 +5403,7 @@
         <!-- BAB 4: WAKTU TAYANG & POLA KONTEN (#4A7D80 Deep Slate Teal — Interactive Mode Switcher) -->
         <section class="story-band band-schedule" id="bandSchedule">
           <div class="band-inner">
-            <div class="band-split" style="grid-template-columns: 0.9fr 1.1fr;">
+            <div class="band-split split-schedule">
               <div class="reveal-up">
                 <div class="eyebrow-tag" style="background:rgba(255,255,255,0.16); color:#FFFFFF;">
                   Ritme Audiens &amp; Format
@@ -5194,7 +5483,7 @@
         <!-- BAB 6: AUDIT TAMPILAN BIO & PROFIL (#EFE8DD Warm Sand — 1 Full Screen) -->
         <section class="story-band band-bio" id="bandBio">
           <div class="band-inner">
-            <div class="band-split" style="grid-template-columns: 0.92fr 1.08fr;">
+            <div class="band-split split-bio">
               <div class="reveal-up">
                 <div class="eyebrow-tag" style="background:rgba(48,56,65,0.10); color:var(--n-charcoal);">
                   Etalase Pertama Pengunjung
@@ -6063,8 +6352,20 @@
               en.target.classList.add('in-view');
             }
           });
-        }, { threshold: 0.14 });
-        reveals.forEach(el => revealObserver.observe(el));
+        }, { threshold: 0.04, rootMargin: '0px 0px -10px 0px' });
+        reveals.forEach(el => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.96) {
+            el.classList.add('in-view');
+          }
+          revealObserver.observe(el);
+        });
+        // Safety pass on narrow mobile screens so no section remains hidden
+        setTimeout(() => {
+          if (document.getElementById('screenResults')?.classList.contains('active')) {
+            reveals.forEach(el => el.classList.add('in-view'));
+          }
+        }, 900);
 
         const bands = ['bandDna', 'bandKpi', 'bandNarrative', 'bandSchedule', 'bandPosts', 'bandBio', 'bandPro'];
         const dots = document.querySelectorAll('.chapter-dot');
