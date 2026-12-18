@@ -1833,6 +1833,10 @@
       background: #3D5A5C;
     }
 
+    .scan-mobile-back {
+      display: none;
+    }
+
     .phone-chat-header {
       padding: 8px 16px 12px;
       display: flex;
@@ -4041,6 +4045,24 @@
         justify-content: center;
       }
 
+      .lp-band .lp-inner,
+      .lp-mbti-grid > div:first-child,
+      .lp-faq-layout > div:first-child {
+        text-align: center;
+      }
+
+      .lp-band .lp-lead {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .lp-cta-row,
+      .lp-footer,
+      .lp-footer-actions {
+        justify-content: center;
+        text-align: center;
+      }
+
       .lp-mbti-grid,
       .lp-faq-layout,
       .solutions-modal-layout {
@@ -4075,6 +4097,34 @@
       .band-split.split-bio {
         grid-template-columns: 1fr;
         gap: 24px;
+      }
+
+      /* Screen 3: center intro/hero blocks on mobile so nothing hugs the left edge */
+      #bandDna .band-split > div:first-child,
+      #bandKpi .band-split > div:last-child,
+      #bandNarrative .reveal-up:first-child,
+      #bandSchedule .band-split > div:first-child,
+      #bandPosts .reveal-up:first-child,
+      #bandBio .band-split > div:first-child {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #bandDna .dna-meta-row,
+      .dna-score-row,
+      .dna-actions {
+        justify-content: center;
+      }
+
+      #bioTextPreview {
+        width: 100%;
+        text-align: left;
+      }
+
+      #bandBio .band-split > div:first-child .chapter-lead {
+        margin-bottom: 14px;
       }
 
       .sched-two-cols {
@@ -4427,13 +4477,23 @@
     }
 
     @media (max-width: 520px) {
+      #screenScan > .topbar {
+        display: none;
+      }
+
+      .scan-mobile-back {
+        display: block;
+      }
+
       .scan-center {
         padding: 0;
       }
 
       .phone-chassis {
         max-width: 100%;
-        height: calc(100vh - 68px);
+        height: 100vh;
+        height: 100dvh;
+        min-height: 100vh;
         border-radius: 0;
         padding: 0;
         background: transparent;
@@ -4597,9 +4657,11 @@
               </button>
             </div>
 
-            <button class="btn-lime" onclick="goScreen('scan')">
-              Cek Tipe Akun Saya Sekarang
-            </button>
+            <div class="lp-cta-row" style="display:flex; justify-content:flex-start;">
+              <button class="btn-lime" onclick="goScreen('scan')">
+                Cek Tipe Akun Saya Sekarang
+              </button>
+            </div>
           </div>
 
           <div class="lp-mbti-card" id="landingMbtiPreviewCard">
@@ -4877,7 +4939,7 @@
           </div>
         </div>
 
-        <div style="margin-top:34px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <div class="lp-cta-row" style="margin-top:34px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:center;">
           <button class="btn-lime"
             onclick="openLeadModal('Langganan Weekly WA Digest & Pantau Kompetitor')">
             Konsultasi &amp; Order Nalarys Pro
@@ -4978,7 +5040,7 @@
             <img src="/asset/2.png" alt="Nalarys" style="height:26px; width:auto; filter:brightness(0) invert(1);" />
             <span>nalarys.web.id &mdash; Social Media &amp; Brand Intelligence</span>
           </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <div class="lp-footer-actions" style="display:flex; gap:10px; flex-wrap:wrap;">
             <button class="btn-ghost on-dark" onclick="openSolutionsModal()">Solusi Bisnis</button>
             <button class="btn-primary" onclick="goScreen('scan')">Analisis Akun Gratis</button>
           </div>
@@ -5027,6 +5089,23 @@
           <!-- Sticky Phone Chat Header -->
           <div class="phone-chat-header">
             <div class="chat-agent-meta">
+              <button type="button" class="nl-back-btn is-sm scan-mobile-back" aria-label="Kembali ke Beranda"
+                title="Kembali ke Beranda" onclick="goScreen('landing')">
+                <div class="nl-back-box">
+                  <span class="nl-back-elem">
+                    <svg viewBox="0 0 46 40" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M46 20.038c0-.7-.3-1.5-.8-2.1l-16-17c-1.1-1-3.2-1.4-4.4-.3-1.2 1.1-1.2 3.3 0 4.4l11.3 11.9H3c-1.7 0-3 1.3-3 3s1.3 3 3 3h33.1l-11.3 11.9c-1 1-1.2 3.3 0 4.4 1.2 1.1 3.3.8 4.4-.3l16-17c.5-.5.8-1.1.8-1.9z" />
+                    </svg>
+                  </span>
+                  <span class="nl-back-elem">
+                    <svg viewBox="0 0 46 40" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M46 20.038c0-.7-.3-1.5-.8-2.1l-16-17c-1.1-1-3.2-1.4-4.4-.3-1.2 1.1-1.2 3.3 0 4.4l11.3 11.9H3c-1.7 0-3 1.3-3 3s1.3 3 3 3h33.1l-11.3 11.9c-1 1-1.2 3.3 0 4.4 1.2 1.1 3.3.8 4.4-.3l16-17c.5-.5.8-1.1.8-1.9z" />
+                    </svg>
+                  </span>
+                </div>
+              </button>
               <div class="agent-badge"><img src="/asset/1.png" alt="Nalarys" /></div>
               <div>
                 <div style="font-size:0.86rem; font-weight:700; color:var(--n-charcoal); line-height:1.1;">Nalarys
@@ -5138,21 +5217,13 @@
                 <button class="plat-pill" id="pillIg" onclick="choosePlatformChat('instagram')">Instagram</button>
                 <button class="plat-pill" id="pillTt" onclick="choosePlatformChat('tiktok')">TikTok</button>
               </div>
-              <div class="demo-row" style="width:100%; justify-content:center;">
-                <span>Uji cepat:</span>
-                <button class="chip-btn" onclick="quickTry('instagram', 'majakoffie')">@majakoffie</button>
-                <button class="chip-btn"
-                  onclick="quickTry('instagram', 'universitaskebangsaan.ri')">@universitaskebangsaan.ri</button>
-                <button class="chip-btn" onclick="quickTry('tiktok', 'kopikenangan.id')">TikTok
-                  @kopikenangan.id</button>
-              </div>
             </div>
 
             <div class="composer-wrap" id="handleComposerZone" style="display:none;">
               <div class="input-row">
                 <div class="input-wrap">
                   <span class="at-prefix">@</span>
-                  <input type="text" id="usernameInput" placeholder="Ketik username IG publik, misal: giaka.25"
+                  <input type="text" id="usernameInput" placeholder="Ketik username publik, misal: majakoffie"
                     onkeydown="if(event.key==='Enter') runScan();" />
                 </div>
                 <button class="btn-primary" id="scanBtn" onclick="runScan()"
@@ -5160,7 +5231,7 @@
                   Kirim
                 </button>
               </div>
-              <div class="demo-row" style="width:100%; justify-content:space-between;">
+              <div class="demo-row" style="width:100%; justify-content:flex-start;">
                 <button type="button" class="nl-back-btn is-sm" aria-label="Ganti platform" title="Ganti platform"
                   onclick="resetChatFlow()">
                   <div class="nl-back-box">
@@ -5178,11 +5249,6 @@
                     </span>
                   </div>
                 </button>
-                <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
-                  <button class="chip-btn" onclick="quickTry('instagram', 'majakoffie')">@majakoffie</button>
-                  <button class="chip-btn" onclick="quickTry('instagram', 'universitaskebangsaan.ri')">@ukri</button>
-                  <button class="chip-btn" onclick="quickTry('tiktok', 'kopikenangan.id')">@kopikenangan.id</button>
-                </div>
               </div>
             </div>
 
@@ -5249,7 +5315,7 @@
           <div class="band-inner">
             <div class="band-split" id="dnaCard">
               <div class="reveal-up in-view">
-                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+                <div class="dna-meta-row" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
                   <div class="eyebrow-tag"
                     style="background:rgba(239,232,221,0.14); color:var(--n-sand); margin-bottom:0;"
                     id="profileMetaLine">
@@ -6077,8 +6143,8 @@
       document.getElementById('pillTt').classList.toggle('active', plat === 'tiktok');
       document.getElementById('usernameInput').placeholder =
         plat === 'instagram'
-          ? 'Ketik username Instagram, misal: giaka.25'
-          : 'Ketik username TikTok, misal: kopikenangan.id';
+          ? 'Ketik username Instagram...'
+          : 'Ketik username TikTok...';
     }
 
     async function choosePlatformChat(plat) {
@@ -6493,7 +6559,7 @@
       if (screenRes) screenRes.style.background = theme.card_grad_start;
 
       document.getElementById('profileMetaLine').textContent =
-        `${p.platform.toUpperCase()} | @${p.username}` + (p.full_name ? ` (${p.full_name})` : '');
+        `${p.platform.toUpperCase()} | @${p.username}`;
       document.getElementById('dnaFamilyBadge').textContent = theme.family_label;
       const mbtiCodeEl = document.getElementById('mbtiCode');
       mbtiCodeEl.textContent = mbti.code;
