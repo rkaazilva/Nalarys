@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Nalarys — Social Media Intelligence &amp; Social MBTI DNA</title>
   <link rel="icon" type="image/png" href="/asset/1.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,6 +62,7 @@
     .page-screen {
       display: none;
       min-height: 100vh;
+      min-height: 100dvh;
       flex-direction: column;
       animation: pageFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -374,6 +375,7 @@
       position: relative;
       overflow: hidden;
       min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
       background:
@@ -1774,6 +1776,7 @@
       width: 100%;
       max-width: 430px;
       height: min(760px, calc(100vh - 92px));
+      height: min(760px, calc(100dvh - 92px));
       min-height: 520px;
       background: #232931;
       border-radius: 44px;
@@ -1985,7 +1988,7 @@
 
     /* Bottom Thumb Dock Inside Phone Frame */
     .phone-dock {
-      padding: 10px 14px 14px;
+      padding: 10px 14px max(14px, env(safe-area-inset-bottom));
       background: rgba(239, 232, 221, 0.94);
       border-top: 1px solid rgba(48, 56, 65, 0.08);
       backdrop-filter: blur(8px);
@@ -3433,6 +3436,7 @@
       padding: 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
       max-height: 92vh;
+      max-height: 92dvh;
       overflow-y: auto;
     }
 
@@ -4482,7 +4486,19 @@
       }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 680px) {
+      #screenScan.page-screen.active {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: var(--vvh, 100dvh);
+        min-height: 0;
+        overflow: hidden;
+        z-index: 45;
+        animation: none;
+        transform: none;
+      }
+
       #screenScan>.topbar {
         display: none;
       }
@@ -4492,14 +4508,16 @@
       }
 
       .scan-center {
+        height: 100%;
+        min-height: 0;
         padding: 0;
+        overflow: hidden;
       }
 
       .phone-chassis {
         max-width: 100%;
-        height: 100vh;
-        height: 100dvh;
-        min-height: 100vh;
+        height: 100%;
+        min-height: 0;
         border-radius: 0;
         padding: 0;
         background: transparent;
@@ -4507,11 +4525,21 @@
       }
 
       .phone-screen {
+        height: 100%;
+        min-height: 0;
         border-radius: 0;
+      }
+
+      .phone-chat-scroll {
+        min-height: 0;
       }
 
       .phone-notch-bar {
         display: none;
+      }
+
+      .phone-dock {
+        padding: 10px 14px max(12px, env(safe-area-inset-bottom));
       }
     }
   </style>
@@ -6430,7 +6458,7 @@
           if (document.getElementById('screenResults')?.classList.contains('active')) {
             reveals.forEach(el => el.classList.add('in-view'));
           }
-        }, 900);
+        }, 350);
 
         const bands = ['bandDna', 'bandKpi', 'bandNarrative', 'bandSchedule', 'bandPosts', 'bandBio', 'bandPro'];
         const dots = document.querySelectorAll('.chapter-dot');
@@ -7401,6 +7429,29 @@
     document.addEventListener('scroll', updateStickyDockVisibility, { passive: true });
     window.addEventListener('resize', updateStickyDockVisibility, { passive: true });
     updateStickyDockVisibility();
+
+    (function setupVisualViewportSync() {
+      function syncVvh() {
+        const vv = window.visualViewport;
+        const h = vv ? vv.height : window.innerHeight;
+        document.documentElement.style.setProperty('--vvh', `${Math.round(h)}px`);
+        const scanEl = document.getElementById('screenScan');
+        if (scanEl) {
+          if (vv && scanEl.classList.contains('active') && window.innerWidth <= 680) {
+            scanEl.style.top = `${Math.max(0, Math.round(vv.offsetTop))}px`;
+            scrollChatToBottom();
+          } else {
+            scanEl.style.top = '';
+          }
+        }
+      }
+      syncVvh();
+      window.addEventListener('resize', syncVvh, { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncVvh, { passive: true });
+        window.visualViewport.addEventListener('scroll', syncVvh, { passive: true });
+      }
+    })();
   </script>
 </body>
 
